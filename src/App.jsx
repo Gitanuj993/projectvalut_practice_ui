@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabaseClient'
 
-// import './App.css'
+import './App.css'
 
 function App() {
     const [technologies,setTechnologies] = useState([])
@@ -18,7 +18,7 @@ function App() {
             setError(error.message) ;
         }
         else {
-            setTechnologies(data) ;
+            setTechnologies(data || []) ;
         }
         setLoading(false) ;
      }
@@ -37,8 +37,10 @@ function App() {
                     <p> {tech.name} : {tech.category} </p> <br></br>
                 </div>
             ) )}
+            <span>Made with Love From AT</span>
         </div>
-     )
+        
+     ) 
 }
 
 export default App
